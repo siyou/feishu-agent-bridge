@@ -25,7 +25,7 @@ const STATS_STORAGE_KEY = 'fab:stats:v1'
 // `local.` prefix), so an app update or a dev/installed switch can point the
 // worker at a fresh, empty store. Keep a small 0600 mirror in the user's home
 // directory so bot configuration survives that namespacing change.
-const BOTS_MIRROR_FILE = path.join(os.homedir(), '.feishu-agent-bridge', 'bots.json')
+const BOTS_MIRROR_FILE = path.join(os.homedir(), '.siyou-feishu-agent-bridge', 'bots.json')
 
 export interface BotSecrets {
   appSecret: string

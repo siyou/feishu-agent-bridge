@@ -2,6 +2,11 @@
 
 All notable changes to **Feishu Agent Bridge** will be documented in this file.
 
+## [0.3.2] - 2026-12-04
+
+- Publish the siyou fork with Feishu topic history for mentions, including the root message and recent replies.
+- Keep the fork’s local bot configuration mirror separate from the upstream installation.
+
 ## [0.3.1] - 2026-12-03
 
 ### Added

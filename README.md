@@ -4,10 +4,12 @@
 
 将 **飞书（Feishu）/ Lark** 机器人通过官方 `WSClient` 长连接接入本机 **Orca Coding Agent**（`Claude Code`、`Codex CLI`、`Pi`、`Gemini CLI`），无需公网服务器或内网穿透。
 
+该版本由 siyou 基于 [evanbiz08/feishu-agent-bridge](https://github.com/evanbiz08/feishu-agent-bridge) 维护，加入了飞书话题上下文读取。
+
 ## 安装
 
 ```sh
-orca plugin install evanbiz08/feishu-agent-bridge
+orca plugin install siyou/feishu-agent-bridge@v0.3.2
 ```
 
 这是在本机执行代码的社区插件。请先审阅代码和 Orca 的权限摘要，再按 Orca 打印的指纹确认安装。仅允许信任的用户使用，建议绑定专用工作区；把群加入白名单等于允许群成员发起任务。
@@ -74,7 +76,7 @@ orca plugin validate .
 - **三种回复形态**：交互卡片（支持 CardKit 2.0 流式与群聊快捷按钮）、Markdown 富文本气泡、纯文本气泡。
 - **AI 生成快捷追问**：模型根据本轮内容决定是否生成 2–3 条简短追问；没有合适内容就不显示，不会每轮都塞同一组。
 - **处理中表情**：可开关；任务开始时在用户原消息上贴 `OnIt`，成功、失败或停止后自动移除。
-- **配置持久化**：机器人配置除写入 Orca 插件存储外，还会以 0600 权限镜像到 `~/.feishu-agent-bridge/bots.json`，避免 Orca 更新或 dev/安装切换导致插件存储命名空间变化后机器人消失。
+- **配置持久化**：机器人配置除写入 Orca 插件存储外，还会以 0600 权限镜像到 `~/.siyou-feishu-agent-bridge/bots.json`，避免 Orca 更新或 dev/安装切换导致插件存储命名空间变化后机器人消失。
 - **上下文分层**：角色 / System Prompt / 业务上下文只在会话首次同步时注入一次；大量业务上下文建议放进「上下文 / 规范目录」，Agent 按需读取目录内的 `AGENTS.md`、`CLAUDE.md` 或 `.feishu-rules.md`，不会每轮重复塞入上下文窗口。每轮只保留一行极简飞书协议。所有系统注入块都用 `[FEISHU_BRIDGE]`、`[BOT_ROLE_AND_RULES]`、`[BUSINESS_CONTEXT]`、`[STRICT_READ_ONLY_MODE]` 这类方括号边界包起来，用户自己的消息保持原样，模型更容易区分指令与用户内容。
 - **统一 Agent 适配层**：自动检测本机已安装的 Coding Agent，所有执行都通过 Orca 工作区会话完成。
 - **会话记忆与内置指令**：按私聊/群聊/群话题持久化上下文，支持 `/new`、`/stop`、`/start`。

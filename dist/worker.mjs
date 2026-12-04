@@ -137808,7 +137808,7 @@ import path5 from "node:path";
 var BOTS_STORAGE_KEY = "fab:bots:v1";
 var BOTS_META_STORAGE_KEY = "fab:bots:meta:v1";
 var STATS_STORAGE_KEY = "fab:stats:v1";
-var BOTS_MIRROR_FILE = path5.join(os4.homedir(), ".feishu-agent-bridge", "bots.json");
+var BOTS_MIRROR_FILE = path5.join(os4.homedir(), ".siyou-feishu-agent-bridge", "bots.json");
 function maskSecret(value) {
   if (!value) return "";
   const trimmed = value.trim();

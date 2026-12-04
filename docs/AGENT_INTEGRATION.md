@@ -78,4 +78,4 @@ Context is layered instead of repeated:
 
 Working reactions use `im.v1.messageReaction.create` / `.delete` (`im:message` already covers both). The default `OnIt` falls back to `EYES` / `THUMBSUP` when a tenant rejects an emoji type; failures never block the task.
 
-Bot configs are written both to Orca plugin storage (`fab:bots:v1` + `fab:bots:meta:v1`) and to `~/.feishu-agent-bridge/bots.json` (mode 0600). On load the newer snapshot wins; an empty host store is restored from the mirror and re-synced. The mirror contains only non-secret config; `App Secret` / tokens remain exclusively in Orca's encrypted `secrets:own` store, so a plugin-id namespace change still requires re-entering the App Secret once.
+Bot configs are written both to Orca plugin storage (`fab:bots:v1` + `fab:bots:meta:v1`) and to `~/.siyou-feishu-agent-bridge/bots.json` (mode 0600). On load the newer snapshot wins; an empty host store is restored from the mirror and re-synced. The mirror contains only non-secret config; `App Secret` / tokens remain exclusively in Orca's encrypted `secrets:own` store, so a plugin-id namespace change still requires re-entering the App Secret once.
